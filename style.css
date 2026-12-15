@@ -1,0 +1,106 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    /* Fondo degradado cálido (luego podrás cambiarlo por una foto tuya) */
+    background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    min-height: 100vh;
+    display: flex;
+    color: #3d2c2e;
+}
+
+/* Barra lateral izquierda */
+.sidebar {
+    width: 220px;
+    background-color: rgba(255, 245, 238, 0.92);
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    padding-left: 10px;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: #5c4749;
+}
+
+.menu-btn.active {
+    background-color: #ffffff;
+    font-weight: bold;
+    color: #3d2c2e;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Zona principal */
+.main-content {
+    flex: 1;
+    padding: 25px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Tarjetas */
+.card {
+    background-color: rgba(255, 250, 245, 0.9);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* Tarjeta oscura del cronómetro principal */
+.timer-card {
+    background-color: rgba(65, 45, 38, 0.92);
+    color: #ffffff;
+}
+
+.big-time {
+    font-size: 3.2rem;
+    font-weight: bold;
+    margin: 10px 0;
+    letter-spacing: 2px;
+}
+
+/* Lista de materias */
+.subject-item {
+    background-color: #f7e9e3;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.play-btn {
+    background-color: #ffffff;
+    border: 1px solid #d4bdb5;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+}

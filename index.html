@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel de Estudio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra lateral -->
+    <aside class="sidebar">
+        <h2>Mi Estudio</h2>
+        <button class="menu-btn active">⏱️ Hoy</button>
+        <button class="menu-btn">📅 Calendario</button>
+        <button class="menu-btn">📝 Notas</button>
+        <button class="menu-btn">🍅 Pomodoro</button>
+    </aside>
+
+    <!-- Panel central -->
+    <main class="main-content">
+        
+        <!-- Columna izquierda -->
+        <div class="column">
+            <div class="card timer-card">
+                <p>Tiempo de estudio hoy</p>
+                <div class="big-time" id="total-time">00:00:00</div>
+                <p id="status-text">En descanso</p>
+            </div>
+
+            <div class="card">
+                <h3>Materias</h3>
+                <p style="font-size: 0.85rem; color: #7a6668;">Presiona play para empezar a contar</p>
+                
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <input type="text" id="nueva-materia" placeholder="Nombre de la materia..." 
+                           style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #d4bdb5;">
+                    <button onclick="agregarMateria()" 
+                            style="padding: 10px 15px; border-radius: 10px; border: none; background: #3d2c2e; color: white; cursor: pointer;">
+                        + Agregar
+                    </button>
+                </div>
+
+                <div id="lista-materias"></div>
+            </div>
+        </div>
+
+        <!-- Columna derecha -->
+        <div class="column">
+            <!-- Tarjeta de Tareas -->
+            <div class="card">
+                <h3>Tareas para hoy</h3>
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <input type="text" id="nueva-tarea" placeholder="Ej: Leer capítulo 3..." 
+                           style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #d4bdb5;">
+                    <button onclick="agregarTarea()" 
+                            style="padding: 10px 15px; border-radius: 10px; border: none; background: #3d2c2e; color: white; cursor: pointer;">
+                        +
+                    </button>
+                </div>
+                <div id="lista-tareas" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;"></div>
+            </div>
+
+            <!-- Tarjeta de YouTube -->
+            <div class="card">
+                <h3>Música / YouTube</h3>
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <input type="text" id="link-youtube" placeholder="Pega un enlace de YouTube..." 
+                           style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #d4bdb5;">
+                    <button onclick="cargarYoutube()" 
+                            style="padding: 10px 15px; border-radius: 10px; border: none; background: #3d2c2e; color: white; cursor: pointer;">
+                        ▶
+                    </button>
+                </div>
+                <div id="contenedor-video" style="margin-top: 12px;"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
