@@ -1,51 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');
+
+:root {
+    --color-acento: #3d2c2e;
+    --opacidad-tarjeta: 0.82;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Quicksand', 'Segoe UI', sans-serif;
 }
 
 body {
-    /* Fondo degradado cálido (luego podrás cambiarlo por una foto tuya) */
     background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
     min-height: 100vh;
     display: flex;
     color: #3d2c2e;
+    transition: background 0.4s ease;
 }
 
 /* Barra lateral izquierda */
 .sidebar {
-    width: 220px;
-    background-color: rgba(255, 245, 238, 0.92);
+    width: 230px;
+    background-color: rgba(255, 248, 244, var(--opacidad-tarjeta));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: 25px 15px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    gap: 10px;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.06);
 }
 
 .sidebar h2 {
-    font-size: 1.2rem;
-    margin-bottom: 15px;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
     padding-left: 10px;
+    color: var(--color-acento);
 }
 
 .menu-btn {
     background: none;
     border: none;
     text-align: left;
-    padding: 10px 15px;
-    border-radius: 10px;
+    padding: 11px 15px;
+    border-radius: 12px;
     font-size: 0.95rem;
+    font-weight: 600;
     cursor: pointer;
     color: #5c4749;
+    transition: all 0.2s;
+}
+
+.menu-btn:hover {
+    background-color: rgba(255, 255, 255, 0.6);
 }
 
 .menu-btn.active {
     background-color: #ffffff;
-    font-weight: bold;
-    color: #3d2c2e;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-weight: 700;
+    color: var(--color-acento);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
 }
 
 /* Zona principal */
@@ -63,44 +82,104 @@ body {
     gap: 20px;
 }
 
-/* Tarjetas */
+/* Tarjetas con efecto vidrio */
 .card {
-    background-color: rgba(255, 250, 245, 0.9);
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    background-color: rgba(255, 250, 246, var(--opacidad-tarjeta));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
 }
 
-/* Tarjeta oscura del cronómetro principal */
+/* Tarjeta oscura del cronómetro */
 .timer-card {
-    background-color: rgba(65, 45, 38, 0.92);
+    background-color: var(--color-acento);
     color: #ffffff;
+    border: none;
 }
 
 .big-time {
-    font-size: 3.2rem;
-    font-weight: bold;
-    margin: 10px 0;
+    font-size: 3.4rem;
+    font-weight: 700;
+    margin: 8px 0;
     letter-spacing: 2px;
 }
 
 /* Lista de materias */
 .subject-item {
-    background-color: #f7e9e3;
-    padding: 15px;
-    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 14px 16px;
+    border-radius: 14px;
     margin-top: 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
 .play-btn {
     background-color: #ffffff;
-    border: 1px solid #d4bdb5;
+    border: 1px solid #e0ceca;
     width: 38px;
     height: 38px;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     font-size: 1rem;
+    transition: transform 0.15s;
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+}
+
+/* Botones principales */
+.btn-primario {
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: none;
+    background: var(--color-acento);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Panel flotante de personalización */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-box {
+    background: #fffaf6;
+    padding: 25px;
+    border-radius: 22px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tema-presets {
+    display: flex;
+    gap: 10px;
+}
+
+.preset-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
 }
