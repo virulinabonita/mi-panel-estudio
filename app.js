@@ -1,15 +1,25 @@
-// Cargar datos guardados o iniciar desde cero
 let datos = JSON.parse(localStorage.getItem('panelEstudio')) || {
     materias: [
         { id: 1, nombre: 'Materia de ejemplo 1', segundos: 0 }
     ],
     tareas: [],
-    videoId: ''
+    videoId: '',
+    estilo: {
+        fondo: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)',
+        colorAcento: '#3d2c2e',
+        opacidad: '0.82'
+    }
 };
 
-// Asegurar compatibilidad con lo que ya habías guardado en el paso 3
 if (!datos.tareas) datos.tareas = [];
 if (!datos.videoId) datos.videoId = '';
+if (!datos.estilo) {
+    datos.estilo = {
+        fondo: 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)',
+        colorAcento: '#3d2c2e',
+        opacidad: '0.82'
+    };
+}
 
 let materiaActivaId = null;
 let intervalo = null;
@@ -23,6 +33,63 @@ function formatearTiempo(segundosTotales) {
 
 function guardarDatos() {
     localStorage.setItem('panelEstudio', JSON.stringify(datos));
+}
+
+// --- PERSONALIZACIÓN VISUAL ---
+function aplicarEstiloGuardado() {
+    document.body.style.background = datos.estilo.fondo;
+    document.body.style.backgroundSize = 'cover';
+    document.body.style.backgroundPosition = 'center';
+    document.body.style.backgroundAttachment = 'fixed';
+    document.documentElement.style.setProperty('--color-acento', datos.estilo.colorAcento);
+    document.documentElement.style.setProperty('--opacidad-tarjeta', datos.estilo.opacidad);
+
+    document.getElementById('input-color').value = datos.estilo.colorAcento;
+    document.getElementById('input-opacidad').value = datos.estilo.opacidad;
+}
+
+function abrirPersonalizar() {
+    document.getElementById('modal-personalizar').style.display = 'flex';
+}
+
+function cerrarPersonalizar() {
+    document.getElementById('modal-personalizar').style.display = 'none';
+}
+
+function aplicarPreset(tipo) {
+    if (tipo === 'cafe') {
+        datos.estilo.fondo = 'linear-gradient(135deg, #f6d365 0%, #fda085 100%)';
+        datos.estilo.colorAcento = '#3d2c2e';
+    } else if (tipo === 'rosa') {
+        datos.estilo.fondo = 'linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%)';
+        datos.estilo.colorAcento = '#592e4c';
+    } else if (tipo === 'matcha') {
+        datos.estilo.fondo = 'linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%)';
+        datos.estilo.colorAcento = '#274736';
+    }
+    guardarDatos();
+    aplicarEstiloGuardado();
+}
+
+function cambiarFondoImagen() {
+    const url = document.getElementById('input-fondo').value.trim();
+    if (!url) return;
+    datos.estilo.fondo = `url('${url}')`;
+    document.getElementById('input-fondo').value = '';
+    guardarDatos();
+    aplicarEstiloGuardado();
+}
+
+function cambiarColorAcento(color) {
+    datos.estilo.colorAcento = color;
+    guardarDatos();
+    aplicarEstiloGuardado();
+}
+
+function cambiarOpacidad(valor) {
+    datos.estilo.opacidad = valor;
+    guardarDatos();
+    aplicarEstiloGuardado();
 }
 
 // --- MATERIAS Y CRONÓMETRO ---
@@ -108,7 +175,7 @@ function dibujarTareas() {
 
     datos.tareas.forEach(tarea => {
         const div = document.createElement('div');
-        div.style.cssText = 'display: flex; justify-content: space-between; align-items: center; background: #f7e9e3; padding: 10px 14px; border-radius: 10px;';
+        div.style.cssText = 'display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.7); padding: 10px 14px; border-radius: 12px;';
         div.innerHTML = `
             <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1;">
                 <input type="checkbox" ${tarea.hecha ? 'checked' : ''} onchange="toggleTarea(${tarea.id})">
@@ -180,5 +247,6 @@ function mostrarVideo() {
 }
 
 // Iniciar todo al cargar
+aplicarEstiloGuardado();
 actualizarPantalla();
 mostrarVideo();
