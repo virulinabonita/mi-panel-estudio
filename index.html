@@ -10,11 +10,14 @@
 
     <!-- Barra lateral -->
     <aside class="sidebar">
-        <h2>Mi Estudio</h2>
+        <h2>✨ Mi Estudio</h2>
         <button class="menu-btn active">⏱️ Hoy</button>
         <button class="menu-btn">📅 Calendario</button>
         <button class="menu-btn">📝 Notas</button>
         <button class="menu-btn">🍅 Pomodoro</button>
+        
+        <hr style="border: none; border-top: 1px solid rgba(0,0,0,0.08); margin: 8px 0;">
+        <button class="menu-btn" onclick="abrirPersonalizar()">🎨 Personalizar</button>
     </aside>
 
     <!-- Panel central -->
@@ -23,22 +26,19 @@
         <!-- Columna izquierda -->
         <div class="column">
             <div class="card timer-card">
-                <p>Tiempo de estudio hoy</p>
+                <p style="opacity: 0.85;">Tiempo de estudio hoy</p>
                 <div class="big-time" id="total-time">00:00:00</div>
-                <p id="status-text">En descanso</p>
+                <p id="status-text" style="opacity: 0.9;">En descanso</p>
             </div>
 
             <div class="card">
-                <h3>Materias</h3>
+                <h3>📚 Materias</h3>
                 <p style="font-size: 0.85rem; color: #7a6668;">Presiona play para empezar a contar</p>
                 
                 <div style="display: flex; gap: 8px; margin-top: 12px;">
                     <input type="text" id="nueva-materia" placeholder="Nombre de la materia..." 
-                           style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #d4bdb5;">
-                    <button onclick="agregarMateria()" 
-                            style="padding: 10px 15px; border-radius: 10px; border: none; background: #3d2c2e; color: white; cursor: pointer;">
-                        + Agregar
-                    </button>
+                           style="flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #d4bdb5;">
+                    <button onclick="agregarMateria()" class="btn-primario">+ Agregar</button>
                 </div>
 
                 <div id="lista-materias"></div>
@@ -49,34 +49,67 @@
         <div class="column">
             <!-- Tarjeta de Tareas -->
             <div class="card">
-                <h3>Tareas para hoy</h3>
+                <h3>✅ Tareas para hoy</h3>
                 <div style="display: flex; gap: 8px; margin-top: 12px;">
                     <input type="text" id="nueva-tarea" placeholder="Ej: Leer capítulo 3..." 
-                           style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #d4bdb5;">
-                    <button onclick="agregarTarea()" 
-                            style="padding: 10px 15px; border-radius: 10px; border: none; background: #3d2c2e; color: white; cursor: pointer;">
-                        +
-                    </button>
+                           style="flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #d4bdb5;">
+                    <button onclick="agregarTarea()" class="btn-primario">+</button>
                 </div>
                 <div id="lista-tareas" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;"></div>
             </div>
 
             <!-- Tarjeta de YouTube -->
             <div class="card">
-                <h3>Música / YouTube</h3>
+                <h3>🎧 Música / YouTube</h3>
                 <div style="display: flex; gap: 8px; margin-top: 12px;">
                     <input type="text" id="link-youtube" placeholder="Pega un enlace de YouTube..." 
-                           style="flex: 1; padding: 10px; border-radius: 10px; border: 1px solid #d4bdb5;">
-                    <button onclick="cargarYoutube()" 
-                            style="padding: 10px 15px; border-radius: 10px; border: none; background: #3d2c2e; color: white; cursor: pointer;">
-                        ▶
-                    </button>
+                           style="flex: 1; padding: 10px; border-radius: 12px; border: 1px solid #d4bdb5;">
+                    <button onclick="cargarYoutube()" class="btn-primario">▶</button>
                 </div>
                 <div id="contenedor-video" style="margin-top: 12px;"></div>
             </div>
         </div>
 
     </main>
+
+    <!-- Ventana para personalizar estética -->
+    <div class="modal-overlay" id="modal-personalizar">
+        <div class="modal-box">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>🎨 Personalizar estilo</h3>
+                <button onclick="cerrarPersonalizar()" style="background:none; border:none; font-size:1.2rem; cursor:pointer;">✕</button>
+            </div>
+
+            <div>
+                <p style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px;">Temas rápidos:</p>
+                <div class="tema-presets">
+                    <button class="preset-btn" style="background: #f6d365; color: #3d2c2e;" onclick="aplicarPreset('cafe')">☕ Café cálido</button>
+                    <button class="preset-btn" style="background: #fbc2eb; color: #4a2545;" onclick="aplicarPreset('rosa')">🌸 Rosa pastel</button>
+                    <button class="preset-btn" style="background: #a1c4fd; color: #1e3a5f;" onclick="aplicarPreset('matcha')">🍵 Matcha / Cielo</button>
+                </div>
+            </div>
+
+            <div>
+                <p style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px;">Imagen de fondo (pega el link de una foto):</p>
+                <div style="display: flex; gap: 6px;">
+                    <input type="text" id="input-fondo" placeholder="https://..." style="flex: 1; padding: 8px; border-radius: 10px; border: 1px solid #ccc;">
+                    <button onclick="cambiarFondoImagen()" class="btn-primario">Aplicar</button>
+                </div>
+            </div>
+
+            <div>
+                <p style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px;">Color principal de tarjetas y botones:</p>
+                <input type="color" id="input-color" value="#3d2c2e" onchange="cambiarColorAcento(this.value)" style="width: 100%; height: 38px; border: none; border-radius: 10px; cursor: pointer;">
+            </div>
+
+            <div>
+                <p style="font-size: 0.85rem; font-weight: 700; margin-bottom: 6px;">Transparencia de tarjetas:</p>
+                <input type="range" id="input-opacidad" min="0.4" max="0.98" step="0.02" value="0.82" oninput="cambiarOpacidad(this.value)" style="width: 100%;">
+            </div>
+
+            <button onclick="cerrarPersonalizar()" class="btn-primario" style="margin-top: 5px;">Listo</button>
+        </div>
+    </div>
 
     <script src="app.js"></script>
 </body>
